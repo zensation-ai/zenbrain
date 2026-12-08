@@ -63,6 +63,10 @@ claude mcp add --scope user zenbrain -e ZENBRAIN_DB=~/.zenbrain/memory.db -- npx
 - **Re-running the numbers:** first [what was measured](#benchmark-longmemeval-500), then the
   [reproduction packages](#reproduction-packages) with the raw material and the scripts that check it.
 
+**Built into other code:** `neurograph-runtime` uses the FSRS-style implementation of `@zensation/algorithms` as the
+ranking and feedback layer of a knowledge base on radiotherapy literature. The projects that build the library into
+their code are listed under [Cited by](#cited-by).
+
 <details>
 <summary><strong>📄 Paper & Citation</strong> — ZenBrain: A Neuroscience-Inspired 7-Layer Memory Architecture for Autonomous AI Systems</summary>
 
