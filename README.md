@@ -50,13 +50,16 @@ claude mcp add --scope user zenbrain -e ZENBRAIN_DB=~/.zenbrain/memory.db -- npx
   <strong><a href="https://zensation.ai/en/playground?utm_source=github&utm_medium=readme&utm_campaign=evergreen">▶ Try the live playground in your browser</a></strong> — runs this published code, no install required.
 </p>
 
-**Three ways in**
+**Four ways in**
 
 - **In the browser:** the playground above runs this published code; nothing to install.
 - **Across Claude Code sessions:** the [Claude Code plugin](./plugins/zenbrain) starts `@zensation/mcp` 0.3.1. A note stored in one
   session comes back in the next when the question shares words with it, as the top `semantic` result with a score above 0;
   recall is lexical until you add an embedding provider. Checked on 4 November 2026 at the protocol level: two server
   processes, one memory file, Node 22.23.3.
+- **In your own program:** [keep memories across restarts](./docs/recipes.md#6-keep-memories-across-restarts)
+  with `@zensation/adapter-sqlite`. One run stores a note in a SQLite file, the next run finds it there, and a
+  fresh file finds nothing. Checked on 8 December 2026 with the published packages and Node 22.23.3.
 - **Re-running the numbers:** first [what was measured](#benchmark-longmemeval-500), then the
   [reproduction packages](#reproduction-packages) with the raw material and the scripts that check it.
 
