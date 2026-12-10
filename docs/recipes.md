@@ -8,6 +8,8 @@ For complete runnable programs see [`examples/`](../examples); for the full surf
 > **Node.js 22+** — every published package declares `engines.node >= 22` since `0.4.0`; `@zensation/adapter-sqlite`
 > and `@zensation/mcp` need 22.14 or newer, on Node 23 23.6 or newer.
 
+**On this page:** [1. Which layer](#1-which-layer-should-this-fact-go-to) · [2. `consolidate()`](#2-consolidate-on-a-schedule-or-on-demand) · [3. Review intervals](#3-tuning-review-intervals-for-your-use-case) · [4. Hebbian weights and your own score](#4-combining-hebbian-edge-weights-with-your-own-relevance-score) · [5. Facts that must not fade](#5-domain-specific-facts-that-must-not-fade) · [6. Keep memories across restarts](#6-keep-memories-across-restarts)
+
 ---
 
 ## 1. Which layer should this fact go to?
@@ -194,6 +196,59 @@ critical facts from the rest. `Math.max()` keeps the tagger's ordering inside th
 **Do not use this to pin marketing copy.** The mechanism models why emotionally significant events
 consolidate faster; spending it on material that merely *should* be seen means the signal no longer
 means anything when a genuinely important fact arrives.
+
+---
+
+## 6. Keep memories across restarts
+
+`createMemoryAdapter()` keeps memories inside the process, and they end with it. To find a note again in
+the next run, give `@zensation/adapter-sqlite` a file. It needs Node.js 22.14 or newer (see the note at the
+top and the `0.4.0` row of the [compatibility history](./ROADMAP.md#compatibility-history)).
+
+In an empty folder:
+
+```bash
+npm init -y
+npm install @zensation/core @zensation/adapter-sqlite
+```
+
+```js
+// store.mjs: the first run writes one note to memory.db
+import { MemoryCoordinator } from '@zensation/core';
+import { createFileAdapter } from '@zensation/adapter-sqlite';
+
+const memory = new MemoryCoordinator({ storage: createFileAdapter('memory.db') });
+await memory.store('Project Nordlicht: the acceptance test is on Thursday.');
+await memory.close();
+```
+
+```js
+// recall.mjs: a later run in a new process, on the same file
+import { MemoryCoordinator } from '@zensation/core';
+import { createFileAdapter } from '@zensation/adapter-sqlite';
+
+const memory = new MemoryCoordinator({ storage: createFileAdapter(process.argv[2] ?? 'memory.db') });
+for (const r of await memory.recall('Nordlicht acceptance test')) {
+  console.log(r.layer, r.score.toFixed(2), r.content);
+}
+await memory.close();
+```
+
+```bash
+node store.mjs
+node recall.mjs            # semantic 0.80 Project Nordlicht: the acceptance test is on Thursday.
+node recall.mjs empty.db   # prints nothing: a fresh file holds no memories
+```
+
+The third call is the counter-check: the same program, pointed at a file that never saw the note, finds
+nothing. Put `createMemoryAdapter()` into `recall.mjs` instead and the later run finds nothing either,
+because the first run's memories ended with its process. No API key is involved: without an embedding
+provider, `recall()` matches words, so the query has to share words with the note.
+
+Checked on 8 December 2026 with `@zensation/core` 0.7.0, `@zensation/adapter-sqlite` 0.2.9 and
+Node 22.23.3, each command in its own process.
+
+A star on the repository keeps this recipe easy to find again.
 
 ---
 
