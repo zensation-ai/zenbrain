@@ -126,7 +126,7 @@ Worth knowing before you wire it in:
   creates them), and a read after a write can change the `-shm` file. The memories stay as
   they are. When the last server exits, SQLite writes what is in `-wal` into the store file
   and removes both side files; if a server is killed, they stay until the next one exits. The
-  Claude Code plugin 0.1.4 runs 0.3.1, so using it next to the `claude mcp add` line on the
+  Claude Code plugin 0.1.5 runs 0.3.1, so using it next to the `claude mcp add` line on the
   same `~/.zenbrain/memory.db` makes the store a WAL store for good. To switch a WAL store to
   the single file, stop every server that uses it and run the `sqlite3` command-line tool on
   your store's full path: `sqlite3 ~/.zenbrain/memory.db "PRAGMA journal_mode=DELETE;"`. It
