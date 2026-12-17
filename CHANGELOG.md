@@ -4,6 +4,12 @@ All notable changes to ZenBrain are documented in this file. The format is based
 
 ## [Unreleased]
 
+### Fixed
+
+- Plugin 0.1.5: the plugin's `package-lock.json` moves three packages to patched versions, `cross-spawn` 7.1.2,
+  `hono` 4.13.27 and `@hono/node-server` 2.1.13. The plugin still runs `@zensation/mcp@0.3.1`; installed copies get
+  the new lockfile with `claude plugin update zenbrain@zensation-ai`.
+
 ## [0.7.0] — 2026-11-22
 
 **`@zensation/core` 0.7.0: `recall()` reports a storage it cannot read instead of returning less (breaking).** The
