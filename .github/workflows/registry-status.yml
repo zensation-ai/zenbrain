@@ -11,8 +11,15 @@ name: MCP Registry status
 # The workflow changes the status of ONE version and reads the result back. It starts only
 # by hand (Actions > MCP Registry status > Run workflow), once per version.
 #
+# BEFORE THE FIRST RUN, create the environment by hand: Settings > Environments >
+# New environment "mcp-registry". Required reviewers: the owner, with "Prevent self-review"
+# left off. Deployment branches and tags: Selected branches and tags, one branch rule "main".
+# A run that names a missing environment makes GitHub create it without any protection.
+#
 # Hardening:
 # - workflow_dispatch only. No push, tag or schedule starts it.
+# - The job runs in the environment mcp-registry: each run waits for the owner's approval,
+#   and only main may use the environment.
 # - The inputs reach the shell only through env, never as an expression inside a run block.
 # - status is a choice of deprecated or active. Deleting a version is not offered.
 # - version must look like 1.2.3 and must be listed in the registry before anything changes.
@@ -57,6 +64,8 @@ jobs:
   set-status:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Waits for the owner's approval; only main may use this environment.
+    environment: mcp-registry
     env:
       SERVER: ai.zensation/zenbrain
       LIST_URL: https://registry.modelcontextprotocol.io/v0/servers/ai.zensation%2Fzenbrain/versions
