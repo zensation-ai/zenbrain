@@ -1,0 +1,195 @@
+name: MCP Registry status
+
+# WHY THIS EXISTS.
+#
+# The official MCP registry keeps every published version of ai.zensation/zenbrain. On
+# 2026-12-20 it still listed 0.1.1 and 0.1.3 as active, although these versions do not start
+# on macOS or Windows when launched via npx; npm marks @zensation/mcp 0.1.0 to 0.1.4 as
+# deprecated for that reason. A status change needs the registry key, which this repository
+# holds as the secret MCP_REGISTRY_DNS_KEY, so it is made here.
+#
+# The workflow changes the status of ONE version and reads the result back. It starts only
+# by hand (Actions > MCP Registry status > Run workflow), once per version.
+#
+# BEFORE THE FIRST RUN, create the environment by hand: Settings > Environments >
+# New environment "mcp-registry". Required reviewers: the owner, with "Prevent self-review"
+# left off. Deployment branches and tags: Selected branches and tags, one branch rule "main".
+# A run that names a missing environment makes GitHub create it without any protection.
+#
+# Hardening:
+# - workflow_dispatch only. No push, tag or schedule starts it.
+# - The job runs in the environment mcp-registry: each run waits for the owner's approval,
+#   and only main may use the environment.
+# - The inputs reach the shell only through env, never as an expression inside a run block.
+# - status is a choice of deprecated or active. Deleting a version is not offered.
+# - version must look like 1.2.3 and must be listed in the registry before anything changes.
+# - The version the registry marks as latest is never deprecated here.
+# - mcp-publisher is pinned to v1.8.8 and checked against its sha256, the same pin as in
+#   publish-mcp-registry.yml.
+# - Afterwards the version list is read back. The run turns red unless the version shows
+#   the new status and every other version is unchanged.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version of ai.zensation/zenbrain, for example 0.1.1'
+        required: true
+        type: string
+      status:
+        description: 'New status'
+        required: true
+        type: choice
+        options:
+          - deprecated
+          - active
+        default: deprecated
+      message:
+        description: 'Shown with a deprecated version (ignored for active)'
+        required: false
+        type: string
+        default: 'Does not start on macOS or Windows when launched via npx or a symlinked bin: the entry guard exits silently (fixed in 0.1.5). Use 0.3.3 or later.'
+
+permissions: {}
+
+concurrency:
+  group: mcp-registry-status
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  set-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Waits for the owner's approval; only main may use this environment.
+    environment: mcp-registry
+    env:
+      SERVER: ai.zensation/zenbrain
+      LIST_URL: https://registry.modelcontextprotocol.io/v0/servers/ai.zensation%2Fzenbrain/versions
+      VERSION: ${{ inputs.version }}
+      STATUS: ${{ inputs.status }}
+      MESSAGE: ${{ inputs.message }}
+    steps:
+      # Nothing below prints an input before it has passed these checks.
+      - name: Check the inputs
+        run: |
+          case "$STATUS" in
+            deprecated|active) ;;
+            *) echo "::error::status must be deprecated or active."; exit 1 ;;
+          esac
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version must look like 0.1.1."
+            exit 1
+          fi
+          case "$MESSAGE" in
+            *$'\n'*|*$'\r'*) echo "::error::message must be a single line."; exit 1 ;;
+          esac
+          if [ "$STATUS" = deprecated ] && [ -z "$MESSAGE" ]; then
+            echo "::error::A deprecated version needs a message."
+            exit 1
+          fi
+          if [ "$STATUS" = active ] && [ -n "$MESSAGE" ]; then
+            echo "::notice::status active takes no message; the message input is ignored."
+          fi
+          printf 'Request: %s %s -> %s\n' "$SERVER" "$VERSION" "$STATUS"
+          if [ "$STATUS" = deprecated ]; then
+            printf 'Message: %s\n' "$MESSAGE"
+          fi
+
+      - name: Read the version list before the change
+        run: |
+          curl -fsS --retry 3 "$LIST_URL" -o before.json
+          ROWS='.servers[] | [.server.version, ._meta["io.modelcontextprotocol.registry/official"].status, (._meta["io.modelcontextprotocol.registry/official"].isLatest | tostring)] | @tsv'
+          echo "Registry before the change (version, status, latest):"
+          jq -r "$ROWS" before.json
+          COUNT=$(jq '.servers | length' before.json)
+          TOTAL=$(jq '.metadata.count' before.json)
+          if [ "$COUNT" != "$TOTAL" ]; then
+            echo "::error::The registry returned $COUNT of $TOTAL versions; the list is incomplete. Nothing was changed."
+            exit 1
+          fi
+          OTHER=$(jq --arg s "$SERVER" '[.servers[] | select(.server.name != $s)] | length' before.json)
+          if [ "$OTHER" != 0 ]; then
+            echo "::error::The list holds entries of another server. Nothing was changed."
+            exit 1
+          fi
+          LISTED=$(jq --arg v "$VERSION" '[.servers[] | select(.server.version == $v)] | length' before.json)
+          if [ "$LISTED" != 1 ]; then
+            echo "::error::$VERSION is not listed in the registry. Nothing was changed."
+            exit 1
+          fi
+          LATEST=$(jq -r --arg v "$VERSION" '.servers[] | select(.server.version == $v) | ._meta["io.modelcontextprotocol.registry/official"].isLatest' before.json)
+          if [ "$STATUS" = deprecated ] && [ "$LATEST" = true ]; then
+            echo "::error::$VERSION is the latest version in the registry and is not deprecated here. Nothing was changed."
+            exit 1
+          fi
+
+      # Pinned, and checked against the sha256 of the release asset; the same pin as in
+      # publish-mcp-registry.yml. This step and the next run with the registry key in reach,
+      # so they must not take whatever "latest" is on the day.
+      - name: Install mcp-publisher v1.8.8 (sha256 checked)
+        run: |
+          curl -fsSL -o mcp-publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.8/mcp-publisher_linux_amd64.tar.gz"
+          echo "09f1fa70ee146b640584274a1a6b2b8a0310b05d4321fa9224e6df6a016d67f4  mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher --help >/dev/null && echo "mcp-publisher installed."
+
+      - name: Log in via DNS and set the status
+        env:
+          KEY: ${{ secrets.MCP_REGISTRY_DNS_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Secret MCP_REGISTRY_DNS_KEY is not set. Nothing was changed."
+            exit 1
+          fi
+          trap './mcp-publisher logout >/dev/null 2>&1 || true' EXIT
+          # --algorithm defaults to ed25519, which matches the published DNS record.
+          ./mcp-publisher login dns --domain=zensation.ai --private-key="$KEY"
+          if [ "$STATUS" = active ]; then
+            ./mcp-publisher status --status=active "$SERVER" "$VERSION"
+          else
+            ./mcp-publisher status --status=deprecated --message="$MESSAGE" "$SERVER" "$VERSION"
+          fi
+
+      - name: Read the version list back
+        run: |
+          ROWS='.servers[] | [.server.version, ._meta["io.modelcontextprotocol.registry/official"].status, (._meta["io.modelcontextprotocol.registry/official"].isLatest | tostring)] | @tsv'
+          NOW=""
+          for attempt in 1 2 3 4 5 6; do
+            NOW=""
+            rm -f after.json
+            if curl -fsS "$LIST_URL" -o after.json; then
+              NOW=$(jq -r --arg v "$VERSION" '.servers[] | select(.server.version == $v) | ._meta["io.modelcontextprotocol.registry/official"].status' after.json 2>/dev/null || true)
+            fi
+            [ "$NOW" = "$STATUS" ] && break
+            echo "Attempt $attempt/6: $VERSION shows '${NOW:-unreadable}', expected $STATUS."
+            [ "$attempt" = 6 ] || sleep 10
+          done
+          if [ -f after.json ]; then
+            echo "Registry after the change (version, status, latest):"
+            jq -r "$ROWS" after.json || true
+          fi
+          if [ "$NOW" != "$STATUS" ]; then
+            echo "::error::$VERSION does not show status $STATUS after about a minute. Check the step above before running this again."
+            exit 1
+          fi
+          OTHERS='[.servers[] | select(.server.version != $v)] | .[] | [.server.version, ._meta["io.modelcontextprotocol.registry/official"].status, (._meta["io.modelcontextprotocol.registry/official"].isLatest | tostring)] | @tsv'
+          if ! diff <(jq -r --arg v "$VERSION" "$OTHERS" before.json | sort) <(jq -r --arg v "$VERSION" "$OTHERS" after.json | sort); then
+            echo "::error::Other versions changed between the two reads. Check the registry by hand."
+            exit 1
+          fi
+          if [ "$STATUS" = deprecated ]; then
+            SHOWN=$(jq -r --arg v "$VERSION" '.servers[] | select(.server.version == $v) | ._meta["io.modelcontextprotocol.registry/official"].statusMessage // empty' after.json)
+            if [ -z "$SHOWN" ]; then
+              echo "::notice::The list does not show a status message; the status itself is confirmed."
+            elif [ "$SHOWN" != "$MESSAGE" ]; then
+              echo "::error::The registry shows a different message for $VERSION."
+              exit 1
+            fi
+          fi
+          printf 'Confirmed: %s %s is %s.\n' "$SERVER" "$VERSION" "$STATUS"
