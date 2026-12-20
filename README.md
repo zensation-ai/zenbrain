@@ -107,7 +107,7 @@ Feedback, replications, and counter-results are explicitly welcome — please op
 class from our test harness, not the seven-layer system and not an import of these packages. Input tokens are
 counted in the answer step only; building the memory is not counted. Source: paper version 9, Zenodo [10.5281/zenodo.23832288](https://doi.org/10.5281/zenodo.23832288) (31 October 2026) and [arXiv:2604.23878v4](https://arxiv.org/abs/2604.23878v4).
 
-In that setup, **three of nine head-to-head comparisons hold** against
+In that setup, **three of nine head-to-head comparisons of the retrieved context hold** against
 Letta, Mem0 and A-Mem — all three against A-Mem; the remaining six, against Letta and Mem0, show no significant difference. Three
 competitors x three LLM judges, Bonferroni-corrected (alpha = 0.05/18) and version-matched. That arm reaches
 **91.3% of the binary-judge accuracy of a full-context comparison arm (whose answer model reads the whole history) with 1/109.7 of its input tokens in the answer step**
