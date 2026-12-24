@@ -14,7 +14,7 @@
   "dependencies": {
     "@zensation/algorithms": "^0.6.0",
     "@zensation/core": "^0.7.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "typescript": "^5.7.0"
