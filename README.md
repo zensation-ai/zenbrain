@@ -60,7 +60,7 @@ claude mcp add --scope user zenbrain -e ZENBRAIN_DB=~/.zenbrain/memory.db -- npx
 - **In your own program:** [keep memories across restarts](./docs/recipes.md#6-keep-memories-across-restarts)
   with `@zensation/adapter-sqlite`. One run stores a note in a SQLite file, the next run finds it there, and a
   fresh file finds nothing. Checked on 8 December 2026 with the published packages and Node 22.23.3.
-- **Re-running the numbers:** first [what was measured](#benchmark-longmemeval-500), then the
+- **Re-running the numbers:** first [what was measured](#benchmark-longmemeval_s-500-questions), then the
   [reproduction packages](#reproduction-packages) with the raw material and the scripts that check it.
 
 **Built into other code:** `neurograph-runtime` uses the FSRS-style implementation of `@zensation/algorithms` as the
@@ -101,9 +101,9 @@ Feedback, replications, and counter-results are explicitly welcome — please op
 
 ---
 
-## Benchmark: LongMemEval-500
+## Benchmark: LongMemEval_S (500 questions)
 
-**What was measured.** On LongMemEval-500 (500 questions), the measured ZenBrain arm is a Python port of a scoring
+**What was measured.** On LongMemEval_S (500 questions), the measured ZenBrain arm is a Python port of a scoring
 class from our test harness, not the seven-layer system and not an import of these packages. Input tokens are
 counted in the answer step only; building the memory is not counted. Source: paper version 9, Zenodo [10.5281/zenodo.23832288](https://doi.org/10.5281/zenodo.23832288) (31 October 2026) and [arXiv:2604.23878v4](https://arxiv.org/abs/2604.23878v4).
 
@@ -155,7 +155,7 @@ the paper archive; each description was measured against the version named after
   needs no API keys and no network, and finishes in under a minute on a laptop. Two of the paper's
   other ablation tables need data this package does not carry: Table 11 the LoCoMo corpus, Table 13
   a different pipeline. The package says so itself.
-- **Measurement package, LongMemEval-500 and the real-pipeline flag ablation** —
+- **Measurement package, LongMemEval_S (500 questions) and the real-pipeline flag ablation** —
   [10.5281/zenodo.22161977](https://doi.org/10.5281/zenodo.22161977) (described here: v1).
   Per-(system, judge, seed) judged outputs, the flag manifests as recorded at run time, a
   `SHA256SUMS.txt` covering every file in the package, and the analysis scripts. Three of those

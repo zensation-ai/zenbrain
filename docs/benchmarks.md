@@ -1,15 +1,15 @@
 # ZenBrain Benchmarks
 
 This file collects the numbers behind ZenBrain. The system-level result — the one the
-architecture is judged on — is LongMemEval-500, below. The algorithm-level figures under it are
+architecture is judged on — is LongMemEval_S (500 questions), below. The algorithm-level figures under it are
 a mix: some are measured, and some are taken from the published literature, cited at the table
 that uses them. Two things here run from this repository: the mechanism comparison,
 `scripts/compare-mechanisms.sh`, and the ablation tables, from `backend/` (`npm run experiments`;
 CI checks every point estimate against `backend/results`).
 
-## LongMemEval-500 (system level)
+## LongMemEval_S (500 questions), system level
 
-**What was measured.** On LongMemEval-500 (500 questions), the measured ZenBrain arm is a Python port of a scoring
+**What was measured.** On LongMemEval_S (500 questions), the measured ZenBrain arm is a Python port of a scoring
 class from our test harness, not the seven-layer system and not an import of these packages. Input tokens are
 counted in the answer step only; building the memory is not counted. Source: paper version 9, Zenodo [10.5281/zenodo.23832288](https://doi.org/10.5281/zenodo.23832288) (31 October 2026) and [arXiv:2604.23878v4](https://arxiv.org/abs/2604.23878v4).
 
