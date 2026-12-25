@@ -32,7 +32,7 @@ claude mcp add --scope user zenbrain -e ZENBRAIN_DB=~/.zenbrain/memory.db -- npx
   <sub><strong>Self-hosted:</strong> the library makes no network calls of its own. Memory lives in SQLite or PostgreSQL that you operate; an embedding model or an LLM is optional and your choice.</sub>
 </p>
 
-**Versions at a glance** (checked 4 November 2026)
+**Versions at a glance**
 
 | | |
 |---|---|
@@ -220,7 +220,7 @@ library of the algorithms behind them.
 
 On top of the 10 core algorithms above, `@zensation/algorithms` ships 10 advanced algorithms grounded in recent neuroscience and ML research. Each is exposed as its own sub-path (`@zensation/algorithms/<name>`) and remains zero-dependency:
 
-- **`fsrs-vmPFC`** — Prediction-Error coupled FSRS
+- **`fsrs-vmPFC`** — Prediction-Error coupled FSRS-style scheduling
 - **`hebbian-two-factor`** — Two-Factor synaptic consolidation
 - **`sleep-simulation-selection`** — RL-based replay selection
 - **`spectral-health`** — Fiedler-value KG health monitor
@@ -241,7 +241,7 @@ alone; you wire them into your own system where you want them.
 | Layers | Seven layer classes. `recall()` searches episodic, semantic, procedural and core memory, working memory on request; the cross-context layer is not part of recall. | — |
 | Routing | `store()` picks the layer: step-by-step content becomes a procedure, an emotional weight above 0.5 an episode, a confidence above 0.9 a pinned core block, anything else a fact. | — |
 | Emotional tagging | At `store()` with automatic routing — not with an explicit `type`, and not when steps or procedural wording already made it a procedure. The weight decides episode or fact, and which episodes consolidation promotes; a weight you pass for a fact stretches its starting FSRS-style stability by `1 + weight`. | `tagEmotion`, `computeEmotionalWeight` |
-| Spaced repetition (FSRS-style) | Every fact gets an FSRS-style schedule. `getReviewQueue()` lists the due facts; a review your application reports with `recordReview()` updates the schedule. Recall does not rank by retrievability. | FSRS-style scheduling, prediction-error-coupled FSRS |
+| Spaced repetition (FSRS-style) | Every fact gets an FSRS-style schedule. `getReviewQueue()` lists the due facts; a review your application reports with `recordReview()` updates the schedule. Recall does not rank by retrievability. | FSRS-style scheduling, prediction-error-coupled FSRS-style scheduling |
 | Forgetting | Nothing in long-term memory decays or is deleted on its own. `forget(id, layer)` deletes a memory on request together with what consolidation linked to it (episode ⇄ fact) and its working-memory copies; `{ cascade: false }` deletes only the one memory. Working memory decays exponentially with the minutes since its last decay. | Ebbinghaus retention, personal decay profiles |
 | Consolidation | `consolidate()` turns each emotionally weighted episode among the 100 most recent into a fact, once. | Sleep replay (`selectForReplay`, `simulateReplay`, `pruneWeakConnections`), simulation-selection loop |
 | Hebbian learning | Not used: core keeps no knowledge graph. | Classic and two-factor Hebbian |

@@ -46,7 +46,7 @@ ZenBrain follows these security principles:
 - **No eval()** — no dynamic code execution
 - **No network calls** — algorithms package has zero runtime dependencies
 - **Input validation** — where a bad value would be stored or computed on silently, the function throws a
-  `RangeError` naming the argument: FSRS states, grades and retention targets; Hebbian weights (NaN or
+  `RangeError` naming the argument: FSRS-style states, grades and retention targets; Hebbian weights (NaN or
   negative); working-memory relevance and the `emotionalWeight` and `confidence` options of `store()` (outside
   0–1), the `emotionalWeight` of `SemanticMemory.storeFact()` and the `minScore` of `recall()` (outside 0–1);
   `ib-budget` contexts; `initFromSM2`; table names. Other functions expect the ranges their
