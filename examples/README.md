@@ -11,10 +11,10 @@ page is the index and the run guide.
 | [`basic-chatbot.ts`](basic-chatbot.ts) | Working Memory + Short-Term Memory giving a chatbot conversation context and task awareness. |
 | [`with-claude.ts`](with-claude.ts) | ZenBrain's memory layers behind the Anthropic Claude API, for an assistant that remembers across conversations. |
 | [`with-crewai.ts`](with-crewai.ts) | Multiple agents (Researcher, Writer, Reviewer) sharing Working Memory, with Hebbian learning strengthening connections between co-activated concepts. |
-| [`with-langchain.ts`](with-langchain.ts) | ZenBrain as a memory backend for a LangChain agent: turns in ShortTermMemory, facts scheduled with FSRS, emotional tagging for prioritisation. |
+| [`with-langchain.ts`](with-langchain.ts) | ZenBrain as a memory backend for a LangChain agent: turns in ShortTermMemory, facts on an FSRS-style review schedule, emotional tagging for prioritisation. |
 | [`with-llamaindex.ts`](with-llamaindex.ts) | ZenBrain's `MemoryCoordinator` as long-term memory for a LlamaIndex.TS agent — LlamaIndex keeps the short-term window, ZenBrain decides what outlives it. |
 | [`with-mastra.ts`](with-mastra.ts) | ZenBrain's `MemoryCoordinator` behind a Mastra agent: a Processor records each turn, and the agent's instructions are rebuilt from what is currently recallable. |
-| [`with-vercel-ai.ts`](with-vercel-ai.ts) | A memory-aware system prompt for the Vercel AI SDK `streamText` pattern, with FSRS filtering facts by current retrievability. |
+| [`with-vercel-ai.ts`](with-vercel-ai.ts) | A memory-aware system prompt for the Vercel AI SDK `streamText` pattern, with facts filtered by the current retrievability of their FSRS-style state. |
 
 ## Running them
 

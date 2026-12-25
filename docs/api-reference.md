@@ -240,7 +240,7 @@ Ten additional algorithms grounded in recent neuroscience and ML literature.
 Each is a separate **zero-dependency subpath export** (`@zensation/algorithms/<name>`)
 and, like the core modules, exposes pure functions.
 
-### Prediction-Error Coupled FSRS — `./fsrs-vmPFC`
+### Prediction-Error Coupled FSRS-style Scheduling — `./fsrs-vmPFC`
 
 #### `computeKGPredictionError(lastEmbedding, currentEmbedding): number`
 Cosine-distance prediction error between a memory's embedding at its last review and now (both arrays must be the same length).

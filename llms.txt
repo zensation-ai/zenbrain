@@ -22,7 +22,7 @@ experimental and not wired in.
 - [Architecture](https://github.com/zensation-ai/zenbrain/blob/main/docs/architecture.md): the 7-layer memory model and how data flows between layers.
 - [API Reference](https://github.com/zensation-ai/zenbrain/blob/main/docs/api-reference.md): full function signatures per module.
 - [FAQ](https://github.com/zensation-ai/zenbrain/blob/main/docs/FAQ.md): common questions and design-decision rationale.
-- [Benchmarks](https://github.com/zensation-ai/zenbrain/blob/main/docs/benchmarks.md): FSRS vs. SM-2 retention accuracy and related results.
+- [Benchmarks](https://github.com/zensation-ai/zenbrain/blob/main/docs/benchmarks.md): the LongMemEval-500 result with its setup and limits, the ablations, and algorithm-level figures such as complexity, estimated memory footprint and bundle size.
 - [Roadmap](https://github.com/zensation-ai/zenbrain/blob/main/docs/ROADMAP.md): released versions and planned/exploratory directions.
 - [Getting Started](https://github.com/zensation-ai/zenbrain/blob/main/docs/getting-started.md): install and first steps.
 - [AGENTS.md](https://github.com/zensation-ai/zenbrain/blob/main/AGENTS.md): conventions for coding agents contributing to this repo (project map, non-negotiables, test commands).

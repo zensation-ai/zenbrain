@@ -7,7 +7,7 @@ Humans: see [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
 ## Mission
 
 ZenBrain is a neuroscience-inspired, zero-dependency memory system for AI
-agents: spaced repetition (FSRS), Hebbian learning, Ebbinghaus forgetting
+agents: FSRS-style spaced repetition, Hebbian learning, Ebbinghaus forgetting
 curves, emotional tagging, sleep consolidation, and Bayesian confidence
 propagation, organized into a 7-layer memory architecture. The open-source
 package ships 20 algorithm modules (10 core + 10 advanced) plus a
