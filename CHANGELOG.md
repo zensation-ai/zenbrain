@@ -10,6 +10,14 @@ All notable changes to ZenBrain are documented in this file. The format is based
   `hono` 4.13.27 and `@hono/node-server` 2.1.13. The plugin still runs `@zensation/mcp@0.3.1`; installed copies get
   the new lockfile with `claude plugin update zenbrain@zensation-ai`.
 
+### Documentation
+
+- `@zensation/mcp` README: the text of a forgotten memory can stay in the SQLite file until it is overwritten, and which
+  command removes it.
+- `@zensation/adapter-sqlite` README: nothing in the library separates users; each person needs their own file, or their
+  own schema in PostgreSQL.
+- `@zensation/ai-sdk` README: `store.context` is a label on episodes, not a filter; recall searches every domain.
+
 ## [0.7.0] — 2026-11-22
 
 **`@zensation/core` 0.7.0: `recall()` reports a storage it cannot read instead of returning less (breaking).** The
