@@ -13,13 +13,13 @@ CI checks every point estimate against `backend/results`).
 class from our test harness, not the seven-layer system and not an import of these packages. Input tokens are
 counted in the answer step only; building the memory is not counted. Source: paper version 9, Zenodo [10.5281/zenodo.23832288](https://doi.org/10.5281/zenodo.23832288) (31 October 2026) and [arXiv:2604.23878v4](https://arxiv.org/abs/2604.23878v4).
 
-In that setup, **three of nine head-to-head comparisons hold** against
+In that setup, **three of nine head-to-head comparisons of the retrieved context hold** against
 Letta, Mem0 and A-Mem — all three against A-Mem; the remaining six, against Letta and Mem0, show no significant difference. Three
 competitors x three LLM judges, Bonferroni-corrected (alpha = 0.05/18) and version-matched.
 
 | Measure | Result |
 |---|---|
-| Head-to-head comparisons against Letta, Mem0 and A-Mem, three LLM judges each | 3 hold (all against A-Mem), 6 with no significant difference, 0 lost |
+| Head-to-head comparisons of the retrieved context against Letta, Mem0 and A-Mem, three LLM judges each | 3 hold (all against A-Mem), 6 with no significant difference, 0 lost |
 | Significance | Bonferroni-corrected, alpha = 0.05/18, version-matched judges |
 | Share of the binary-judge accuracy of a full-context comparison arm (answer model reads the whole history); measured arm: a Python port of a test-harness class (correction notice) | 91.3% (47.7% vs. 52.2%) |
 | Input tokens in the answer step against that arm (building the memory not counted) | 1/109.7 (paper version 9) |
