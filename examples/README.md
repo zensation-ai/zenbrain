@@ -68,11 +68,24 @@ The three third-party SDKs are not installed for that: `examples/types/third-par
 stands in for the members of LangChain, LlamaIndex and Mastra the examples use. So the check
 covers every call into `@zensation/*`, not the third-party APIs themselves.
 
-It also runs one example end to end:
+The main test matrix still runs `basic-chatbot.ts` on each supported Node version.
+A separate Ubuntu job runs every `examples/*.ts` file with tsx on Node 22 on pull requests
+and pushes to main. A failed example fails the job after the others have run.
+
+To reproduce that job from the repository root on Node 22.14+ with Bash, first install
+the two runtime SDKs and build the workspace packages in dependency order.
+No model credentials are needed.
 
 ```bash
-npx tsx examples/basic-chatbot.ts
+npm ci --ignore-scripts
+npm install --prefix examples --no-save --ignore-scripts --package-lock=false @langchain/core@1.5.7 @llamaindex/core@0.6.22
+npm run build --workspace @zensation/algorithms
+npm run build --workspace @zensation/core
+npm run build --workspace @zensation/adapter-sqlite
 ```
 
-So `basic-chatbot.ts` is executed on every commit that reaches `main`; the other six are
-type-checked, not run.
+Then run the same smoke test as CI.
+
+```bash
+bash scripts/smoke-examples.sh
+```

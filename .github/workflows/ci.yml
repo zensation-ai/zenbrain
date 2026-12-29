@@ -124,6 +124,29 @@ jobs:
           node scripts/extract-results.mjs run.log fresh/
           node scripts/verify-against-reference.mjs fresh/ results/
 
+  examples:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Install the two runtime SDKs outside the workspace
+        run: npm install --prefix examples --no-save --ignore-scripts --package-lock=false @langchain/core@1.5.7 @llamaindex/core@0.6.22
+      - name: Build the packages the examples import
+        run: |
+          npm run build --workspace @zensation/algorithms
+          npm run build --workspace @zensation/core
+          npm run build --workspace @zensation/adapter-sqlite
+      - name: Run every example without model credentials
+        run: bash scripts/smoke-examples.sh
+
   # Every other job runs on Linux, and install-smoke tests what npm already ships, so the mcp
   # package was never built and tested on Windows or macOS before a release. This job does
   # that, with the Node versions of `test`. Tests that cannot run on Windows (unwritable
