@@ -163,4 +163,7 @@ async function runCrew(topic: string) {
   console.log(`\nShared memory slots: ${sharedMemory.size}/${sharedMemory.capacity.max}`);
 }
 
-runCrew('How neuroscience inspires AI memory systems').catch(console.error);
+runCrew('How neuroscience inspires AI memory systems').catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
