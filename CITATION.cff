@@ -22,7 +22,7 @@ date-released: 2026-11-23
 keywords:
   - ai-memory
   - spaced-repetition
-  - fsrs
+  - fsrs-style
   - hebbian-learning
   - emotional-memory
   - bayesian
@@ -40,7 +40,7 @@ abstract: >-
   procedural and core memory, and working memory on request; the
   cross-context layer is experimental and not part of recall), plus a
   library of 20 algorithm modules (10 core, 10 advanced research modules)
-  with FSRS spaced repetition, Hebbian learning, Ebbinghaus forgetting
+  with FSRS-style spaced repetition, Hebbian learning, Ebbinghaus forgetting
   curves, emotional tagging, sleep replay, Bayesian-style (noisy-OR)
   confidence propagation and context-dependent retrieval. Which mechanisms
   the coordinator runs on its own and which the library offers as functions

@@ -35,7 +35,7 @@ await memory.storeFact('The user prefers answers in German.', 'conversation');
 | Development / prototyping | **SQLite** |
 | Single-user desktop app | **SQLite** |
 | Unit tests | **SQLite** (`:memory:`) |
-| Multi-user production | PostgreSQL |
+| Multi-user production | PostgreSQL, one schema per user (see Limitations) |
 | Vector similarity search | PostgreSQL (pgvector) |
 
 ## Limitations
@@ -45,6 +45,10 @@ await memory.storeFact('The user prefers answers in German.', 'conversation');
   volumes; use PostgreSQL with pgvector for large stores.
 - Without an embedding provider, recall ranks by wording, not meaning: synonyms need one.
 - Single-writer concurrency (WAL mode helps with reads)
+- No user separation: no table has a user column and the core takes no user id, here or with
+  PostgreSQL. Everyone who uses the same store shares one memory. For several people, give each
+  their own file, or in PostgreSQL their own
+  [schema](https://github.com/zensation-ai/zenbrain/blob/main/packages/adapters/postgres/README.md#multi-context-schema-isolation).
 
 ## Schema
 

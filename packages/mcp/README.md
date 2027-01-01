@@ -13,7 +13,7 @@ Five tools, one local SQLite file, no account and no network call.
 |---|---|
 | `zenbrain_store` | Write something into long-term memory. Routing is automatic, first match wins: `steps` or wording such as "How to", "Steps:", "workflow:" make a procedure, an emotional weight above 0.5 an episode (set `emotionalWeight`: detected from the content, most clearly emotional texts stay below 0.5), a confidence above 0.9 a pinned core memory, anything else a semantic fact. Each call adds a memory; the same core memory stored again only gets a new timestamp. |
 | `zenbrain_recall` | Search the episodic, semantic, procedural and core layers for what is relevant to a query; working memory only when you name it. Results come back sorted by a score from 0 to 1, each with its id and the layer it came from; a layer in which nothing matches returns recent episodes and facts, or its most successful procedures, at score 0, behind every hit, and `minScore` above 0 leaves them out. Every core block scores 0.5 or 0.8. |
-| `zenbrain_forget` | Delete a memory for good, by the id and layer `zenbrain_recall` returned, together with what consolidation linked to it: forgetting an episode deletes the fact made from it, forgetting such a fact every episode consolidated into it, and both delete the working-memory copies of that content. `alsoForgotten` lists what went with it. A memory stored on its own and never consolidated keeps its long-term entry (`duplicates` on a recall result names such copies); forget a long-term result rather than a working-memory slot, which is only a copy. To correct a memory, forget it and store the corrected version. |
+| `zenbrain_forget` | Delete a memory for good, by the id and layer `zenbrain_recall` returned, together with what consolidation linked to it: forgetting an episode deletes the fact made from it, forgetting such a fact every episode consolidated into it, and both delete the working-memory copies of that content. `alsoForgotten` lists what went with it. A memory stored on its own and never consolidated keeps its long-term entry (`duplicates` on a recall result names such copies); forget a long-term result rather than a working-memory slot, which is only a copy. To correct a memory, forget it and store the corrected version. The deleted text can stay in the store file until it is overwritten: see *Forgetting does not wipe the file* below. |
 | `zenbrain_consolidate` | One maintenance pass: among the 100 most recent episodes, each with an emotional weight above 0.5 becomes a semantic fact, only once; working-memory slots decay, and those at a relevance of 0.01 or below are removed. Deletes nothing from long-term memory. |
 | `zenbrain_health` | How full each layer is: slots in use, episodes, facts and how many are due for review, procedures, core blocks. |
 
@@ -132,6 +132,12 @@ Worth knowing before you wire it in:
   your store's full path: `sqlite3 ~/.zenbrain/memory.db "PRAGMA journal_mode=DELETE;"`. It
   prints `delete`; a `-shm` file it leaves behind can be deleted. While a server still has the
   store open, it fails with "database is locked" and changes nothing.
+- **Forgetting does not wipe the file.** `zenbrain_forget` deletes the entry, but SQLite only
+  marks its space as free: the deleted text can stay in the store file until something else is
+  written over it. To remove it, stop every server that uses the store and run the `sqlite3`
+  command-line tool on your store's full path: `sqlite3 ~/.zenbrain/memory.db "VACUUM;"`. If a
+  server still has a WAL store open, the text can stay in the store file or in its `-wal` file
+  until the last one exits. Copies and backups of the file keep what they contain.
 - **A locked store makes recall wait, then fail.** If another program holds a store with a
   rollback journal locked for longer than 5 seconds, `zenbrain_recall` waits about 5 seconds
   per query and then returns an error that names the lock ("database is locked"), as

@@ -10,9 +10,9 @@ package versions. One release publishes several packages at different numbers, s
 |---------|-----------|---|
 | 0.7.x   | Yes | Current line. Requires Node.js 22 or newer; `@zensation/adapter-sqlite` and `@zensation/mcp` need 22.14 or newer (on Node 23, 23.6 or newer). |
 | 0.6.x   | Yes | Previous line. Moving to 0.7.x changes behaviour: `recall()` throws an `AggregateError` when a layer cannot read the storage, instead of returning less — see [CHANGELOG](CHANGELOG.md#070--2026-11-22). |
-| 0.5.x   | Security fixes until 31 December 2026 | Previous line. Moving to 0.6.x changes behaviour: `forget()` also deletes what consolidation linked to a memory, and scores mean the same in every layer — see [CHANGELOG](CHANGELOG.md) and the [compatibility history](docs/ROADMAP.md#compatibility-history). |
-| 0.4.x   | Security fixes until 31 December 2026 | Previous line. Moving to 0.5.x needs no code change unless you pass `includeContext` or `taskType` (they never had an effect) or construct `RecallResult` yourself — see [CHANGELOG](CHANGELOG.md#050--2026-10-10). |
-| 0.3.x   | Security fixes until 31 December 2026 | Last line that runs on Node.js 20, which reached end-of-life on 30 April 2026 — see [compatibility history](docs/ROADMAP.md#compatibility-history). |
+| 0.5.x   | No (security fixes ended 31 December 2026) | Previous line. Moving to 0.6.x changes behaviour: `forget()` also deletes what consolidation linked to a memory, and scores mean the same in every layer — see [CHANGELOG](CHANGELOG.md) and the [compatibility history](docs/ROADMAP.md#compatibility-history). |
+| 0.4.x   | No (security fixes ended 31 December 2026) | Previous line. Moving to 0.5.x needs no code change unless you pass `includeContext` or `taskType` (they never had an effect) or construct `RecallResult` yourself — see [CHANGELOG](CHANGELOG.md#050--2026-10-10). |
+| 0.3.x   | No (security fixes ended 31 December 2026) | Last line that runs on Node.js 20, which reached end-of-life on 30 April 2026 — see [compatibility history](docs/ROADMAP.md#compatibility-history). |
 | < 0.3   | No | |
 
 ## Reporting a Vulnerability
@@ -46,7 +46,7 @@ ZenBrain follows these security principles:
 - **No eval()** — no dynamic code execution
 - **No network calls** — algorithms package has zero runtime dependencies
 - **Input validation** — where a bad value would be stored or computed on silently, the function throws a
-  `RangeError` naming the argument: FSRS states, grades and retention targets; Hebbian weights (NaN or
+  `RangeError` naming the argument: FSRS-style states, grades and retention targets; Hebbian weights (NaN or
   negative); working-memory relevance and the `emotionalWeight` and `confidence` options of `store()` (outside
   0–1), the `emotionalWeight` of `SemanticMemory.storeFact()` and the `minScore` of `recall()` (outside 0–1);
   `ib-budget` contexts; `initFromSM2`; table names. Other functions expect the ranges their

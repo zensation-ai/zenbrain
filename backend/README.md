@@ -32,7 +32,7 @@ no second test runner or native compiler for a repository that already uses Vite
 | `npm run experiments:ablation` | `ablation-study.test.ts` | `ablation-study.json`, `challenging-ablation.json`, `stress-ablation.json` → `ablation-study.tex` | The 15-algorithm ablation across three loads: **moderate** (300 facts, 45 days, decay 0.15/day), **challenging** (400/50/0.20), **stress** (500/60/0.25). Every Retention, P@5, NDCG@5 and ΔQ in that table, including −93.7 % for TripleCopy, +2.0 % for PriorityMap and −98.7 % for the bare configuration. |
 | `npm run experiments:comparison` | `competitive-comparison.test.ts` | `competitive-comparison.tex` | Static RAG vs. Simple Memory vs. the full fifteen-algorithm system, on synthetic data. |
 | `npm run experiments:pma` | `pma-benchmark.test.ts` | `pma-benchmark.tex` | The six Predictive Memory Architecture components measured one at a time — tonic drift over 1000 events, reconsolidation PE-accuracy, TripleCopy retention at 7/14/30 days. |
-| *(part of `npm run experiments`)* | `integration-cascade.test.ts` | — | The end-to-end cascade: event → neuromodulation → two-factor update → sleep consolidation → stability protection → FSRS interval → ranking. Not a paper table; it is the check that the algorithms still interact as described. |
+| *(part of `npm run experiments`)* | `integration-cascade.test.ts` | — | The end-to-end cascade: event → neuromodulation → two-factor update → sleep consolidation → stability protection → FSRS-style interval → ranking. Not a paper table; it is the check that the algorithms still interact as described. |
 
 ## Getting the JSON back out
 

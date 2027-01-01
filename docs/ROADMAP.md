@@ -45,7 +45,7 @@ The [CHANGELOG](../CHANGELOG.md) has every release in detail; this is the outlin
 
 - `@zensation/algorithms@0.3.x` — 10 advanced algorithms added on top of the 10
   core ones (**20 total**), each a zero-dependency subpath export: prediction-error
-  coupled FSRS (`fsrs-vmPFC`), two-factor synaptic Hebbian, simulation-selection
+  coupled FSRS-style scheduling (`fsrs-vmPFC`), two-factor synaptic Hebbian, simulation-selection
   sleep, spectral (Fiedler-value) KG health, Information-Bottleneck budget,
   dopamine-modulated routing, Hopfield STM, Personalized PageRank,
   surprise-gradient memory, temporal multi-route retrieval.
@@ -64,7 +64,7 @@ The [CHANGELOG](../CHANGELOG.md) has every release in detail; this is the outlin
 ### v0.1 — Foundation (March 2026)
 
 - Initial public release: the 7-layer memory architecture and 7
-  neuroscience-inspired algorithm modules (FSRS, Ebbinghaus, Hebbian, Bayesian,
+  neuroscience-inspired algorithm modules (FSRS-style scheduling, Ebbinghaus, Hebbian, Bayesian,
   emotional, context-retrieval, similarity) plus shared types; v0.2 added
   intervals, visualization and sleep consolidation, completing the 10 core modules.
 - Pluggable storage / embedding / LLM provider interfaces; Apache-2.0.

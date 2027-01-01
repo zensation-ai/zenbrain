@@ -78,7 +78,7 @@ zenbrainMemory({
   store: {                         // or false to switch writing off
     user: true,                    // store the user's message (default)
     assistant: false,              // store the reply too (default off)
-    context: 'work',               // context domain; kept with episodes only
+    context: 'work',               // a label, kept with episodes only; recall does not filter by it
   },
 
   header: 'Relevant memories from earlier sessions:',
@@ -146,6 +146,10 @@ suits your application.
 - **Core blocks are not filtered by match.** With the default `core: 'always'` every core
   block scores 0.5 or more, passes the default filter and competes for `limit`; pass
   `recall: { core: 'matching' }` to inject only blocks that share a word with the message.
+- **`store.context` is a label, not a filter.** It is kept with episodes only, and recall
+  does not look at it: an episode stored under `work` also comes back for a middleware whose
+  `context` is `personal`, and the injected line does not say where it came from. To keep two
+  domains apart, give each its own coordinator with its own storage.
 - **Only text is read.** File and tool parts of a message are ignored when building the
   recall query and when storing.
 - **One recall per model call.** There is no re-retrieval mid-generation. With tools, the AI SDK

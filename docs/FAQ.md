@@ -122,7 +122,7 @@ The emotional tagger analyzes text for sentiment, arousal, valence and significa
 
 | Use Case | Recommendation |
 |----------|---------------|
-| Production, multi-user | PostgreSQL + pgvector |
+| Production, multi-user | PostgreSQL + pgvector, [one schema per user](../packages/adapters/postgres/README.md#multi-context-schema-isolation) |
 | Development, prototyping | SQLite |
 | Single-user apps | Either works |
 | Semantic search on large volumes | PostgreSQL + pgvector (SQLite searches vectors too, by full scan) |
