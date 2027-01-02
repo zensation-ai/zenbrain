@@ -31,7 +31,9 @@ const TMP = mkdtempSync(join(tmpdir(), 'zenbrain-test-counts-'));
 function list(dir, files = [], env = {}) {
   const out = join(TMP, `${dir.replace(/\W+/g, '_')}-${files.length}.json`);
   // `--json=<file>`: a bare `--json <x>` would take <x> as the output path and overwrite it.
-  const r = spawnSync(process.execPath, [VITEST, 'list', ...files, `--json=${out}`], {
+  // `--no-static-parse`: since Vitest 5 the default only reads the source. A `test.each` then counts once, and the
+  // PostgreSQL suite is listed although it skips. This loads the test files instead, the default up to Vitest 4.
+  const r = spawnSync(process.execPath, [VITEST, 'list', ...files, '--no-static-parse', `--json=${out}`], {
     cwd: join(ROOT, dir), encoding: 'utf-8', env: { ...process.env, ...env },
   });
   if (r.status !== 0) {
