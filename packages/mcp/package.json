@@ -63,7 +63,7 @@
     "node": "^22.14.0 || >=23.6.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@zensation/adapter-sqlite": "^0.2.9",
     "@zensation/core": "^0.7.0",
     "zod": "^4.6.7"
