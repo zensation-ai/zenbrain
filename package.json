@@ -15,7 +15,7 @@
     "clean": "turbo clean"
   },
   "devDependencies": {
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.18",
     "typescript": "^5.7.0"
   },
   "overrides": {

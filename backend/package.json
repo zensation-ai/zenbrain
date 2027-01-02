@@ -12,8 +12,8 @@
     "verify": "node scripts/verify-against-reference.mjs frisch results"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "typescript": "^5.3.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
