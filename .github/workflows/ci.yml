@@ -150,6 +150,7 @@ jobs:
   # Windows and macOS have a workflow of their own, which pull requests and pushes to main start. For a
   # tag it runs from here, because `publish` waits for it.
   mcp-windows-macos:
+    if: startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/mcp-windows-macos.yml
 
   # `engines` says `node ^22.14.0 || >=23.6.0`. The `test` job runs the newest 22, 24 and 26, so the floor
