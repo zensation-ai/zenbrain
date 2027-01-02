@@ -8,6 +8,8 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: "development"
+        # A major version gets a pull request of its own.
+        update-types: ["minor", "patch"]
     ignore:
       # TypeScript 7 (the native compiler rewrite) breaks our build: tsup ->
       # rollup-plugin-dts reads compiler internals (e.g. useCaseSensitiveFileNames)
