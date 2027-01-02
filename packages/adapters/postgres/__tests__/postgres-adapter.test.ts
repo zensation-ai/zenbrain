@@ -8,11 +8,11 @@ const mockEnd = vi.fn();
 const mockOn = vi.fn();
 
 vi.mock('pg', () => {
-  const Pool = vi.fn().mockImplementation(() => ({
-    connect: mockConnect,
-    end: mockEnd,
-    on: mockOn,
-  }));
+  // The adapter calls `new Pool(...)`. Since Vitest 4 `new` on a mock constructs its implementation,
+  // and an arrow function is not a constructor, so this one has to be a `function`.
+  const Pool = vi.fn().mockImplementation(function () {
+    return { connect: mockConnect, end: mockEnd, on: mockOn };
+  });
   return { Pool };
 });
 
