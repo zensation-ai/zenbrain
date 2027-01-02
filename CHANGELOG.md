@@ -4,6 +4,12 @@ All notable changes to ZenBrain are documented in this file. The format is based
 
 ## [Unreleased]
 
+### Changed
+
+- CI: the job `mcp-windows-macos` has a workflow of its own, `mcp-windows-macos.yml`. It no longer starts when a change
+  touches only texts, examples or lock files. For a release `ci.yml` still runs it, and the publish job still waits for
+  it.
+
 ### Fixed
 
 - Plugin 0.1.5: the plugin's `package-lock.json` moves three packages to patched versions, `cross-spawn` 7.1.2,
